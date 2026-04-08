@@ -1,0 +1,324 @@
+<!-- استدعاء الخطوط ومكتبة TailwindCSS للتصميم -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- تنسيقات مخصصة (معزولة لتعمل داخل بلوجر بأمان) -->
+<style>
+    #medical-ai-wrapper {
+        font-family: 'Cairo', sans-serif;
+        background-color: #f0fdfa; /* لون خلفية طبي مريح */
+        color: #0f172a;
+        line-height: 1.6;
+    }
+    
+    #medical-ai-wrapper img { border: none; padding: 0; margin: 0; max-width: 100%; }
+
+    /* تنسيقات المحادثة (الدردشة) */
+    .chat-container {
+        height: 450px;
+        background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-color: #f8fafc;
+    }
+
+    .msg-enter {
+        animation: slideUp 0.3s ease-out forwards;
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    @keyframes slideUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تأثير الكتابة (Typing indicator) */
+    .typing-dot {
+        width: 6px;
+        height: 6px;
+        background-color: #94a3b8;
+        border-radius: 50%;
+        display: inline-block;
+        animation: typing 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    
+    @keyframes typing {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1); }
+    }
+
+    /* تخصيص سكرول بار الدردشة */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+</style>
+
+<!-- الحاوية الرئيسية المعزولة (اتجاه النص من اليمين لليسار) -->
+<div id="medical-ai-wrapper" dir="rtl" class="w-full overflow-hidden text-right rounded-xl shadow-sm border border-teal-100 mb-10">
+
+    <!-- الترويسة (Header) -->
+    <header class="bg-white border-b border-teal-100 pt-10 pb-8 px-6 text-center rounded-t-xl">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-50 text-teal-600 mb-4 text-3xl font-bold shadow-inner">
+            &#10010; <!-- رمز طبي -->
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800 mb-3">
+            المساعد الطبي الذكي (AI Chatbot)
+        </h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            تطوير نظام محادثة آلي مخصص للتشخيص المبدئي للأعراض، يعمل على توجيه المرضى وتقديم نصائح أولية وتقييم الحالات الطارئة باستخدام معالجة اللغات الطبيعية (NLP).
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 space-y-12">
+
+        <!-- قسم الميزات الرئيسية -->
+        <section>
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-r-4 border-teal-500 pr-3">الميزات الأساسية للنظام</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- بطاقة 1 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-3 text-blue-500">&#128172;</div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">فهم اللغات الطبيعية (NLP)</h3>
+                    <p class="text-sm text-slate-600">
+                        القدرة على فهم وصف المريض للأعراض باللغة العامية أو الفصحى وتحويلها إلى مصطلحات طبية قابلة للتحليل.
+                    </p>
+                </div>
+                <!-- بطاقة 2 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-3 text-red-500">&#9888;</div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">رصد الحالات الطارئة (Red Flags)</h3>
+                    <p class="text-sm text-slate-600">
+                        اكتشاف الأعراض الخطيرة (مثل ألم الصدر الشديد) فوراً وتوجيه المريض للاتصال بالطوارئ وتجاوز الأسئلة الروتينية.
+                    </p>
+                </div>
+                <!-- بطاقة 3 -->
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                    <div class="text-3xl mb-3 text-teal-500">&#128203;</div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">ربط مع السجل الطبي</h3>
+                    <p class="text-sm text-slate-600">
+                        إنشاء ملخص طبي دقيق للأعراض والتاريخ المَرضي وإرساله للطبيب المعالج لاختصار وقت الاستشارة بنسبة 40%.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المحاكاة التفاعلية (The Wow Factor) -->
+        <section class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+            <div class="flex flex-col lg:flex-row">
+                
+                <!-- لوحة المعلومات الجانبية -->
+                <div class="bg-teal-600 text-white p-8 lg:w-1/3 flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold mb-4">جرب النظام الآن!</h2>
+                    <p class="text-teal-100 mb-6 text-sm leading-relaxed">
+                        هذه المحاكاة توضح كيف يتفاعل الذكاء الاصطناعي مع أعراض المرضى. اختر أحد الأعراض السريعة أو اكتب عرضاً تشتكي منه لتختبر استجابة البوت.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="font-semibold text-teal-200 mb-2 text-sm">أمثلة للتجربة:</div>
+                        <button class="quick-reply-btn w-full text-right bg-teal-700 hover:bg-teal-800 transition py-2 px-4 rounded text-sm border border-teal-500">
+                            "أعاني من صداع شديد من الصبح"
+                        </button>
+                        <button class="quick-reply-btn w-full text-right bg-teal-700 hover:bg-teal-800 transition py-2 px-4 rounded text-sm border border-teal-500">
+                            "أشعر بألم وثقل في منتصف صدري"
+                        </button>
+                        <button class="quick-reply-btn w-full text-right bg-teal-700 hover:bg-teal-800 transition py-2 px-4 rounded text-sm border border-teal-500">
+                            "حرارتي مرتفعة وأشعر بقشعريرة"
+                        </button>
+                    </div>
+                </div>
+
+                <!-- واجهة الدردشة (المحاكاة) -->
+                <div class="lg:w-2/3 flex flex-col relative">
+                    <!-- عنوان الشات -->
+                    <div class="bg-white border-b px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-600 font-bold">
+                                AI
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-800 text-sm">طبيبك الآلي</div>
+                                <div class="text-xs text-green-500 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-green-500"></span> متصل
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مساحة الرسائل -->
+                    <div id="chat-box" class="chat-container p-4 overflow-y-auto custom-scrollbar flex flex-col gap-4">
+                        <!-- رسالة ترحيب من البوت -->
+                        <div class="flex gap-2 items-end">
+                            <div class="w-8 h-8 rounded-full bg-teal-100 flex-shrink-0 flex items-center justify-center text-teal-600 text-xs font-bold">AI</div>
+                            <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-br-none shadow-sm text-sm max-w-[85%]">
+                                أهلاً بك. أنا المساعد الطبي الذكي. يرجى العلم أنني لا أقدم تشخيصاً نهائياً، بل أساعد في تقييم حالتك الأولية. مِمَّ تشتكي اليوم؟
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- منطقة إدخال النص -->
+                    <div class="p-3 bg-white border-t border-slate-200">
+                        <form id="chat-form" class="flex gap-2">
+                            <input type="text" id="chat-input" placeholder="اكتب الأعراض هنا..." class="flex-1 bg-slate-100 border-none rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-700" autocomplete="off">
+                            <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-white rounded-full w-10 h-10 flex items-center justify-center transition focus:outline-none flex-shrink-0">
+                                <!-- أيقونة إرسال بنص لتجنب SVG -->
+                                <span class="font-bold transform -rotate-90 block">&#10148;</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التقنيات المعمارية -->
+        <section class="pb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 border-r-4 border-teal-500 pr-3">البنية التقنية (Architecture)</h2>
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 bg-blue-100 text-blue-600 p-1 rounded">&#9881;</div>
+                        <div>
+                            <strong class="block text-slate-800">نماذج اللغات الكبيرة (LLMs):</strong>
+                            <span class="text-slate-600 text-sm">استخدام نماذج متخصصة ومُدرّبة على البيانات الطبية (Medical Fine-tuning) لضمان دقة الاستجابة وعدم تقديم معلومات مضللة (Hallucinations).</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 bg-purple-100 text-purple-600 p-1 rounded">&#128218;</div>
+                        <div>
+                            <strong class="block text-slate-800">التوليد المعزز بالاسترجاع (RAG):</strong>
+                            <span class="text-slate-600 text-sm">ربط البوت بقواعد بيانات طبية موثوقة (Vector Databases) لاسترجاع الإرشادات السريرية المحدثة قبل الرد على المريض.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="mt-1 bg-green-100 text-green-600 p-1 rounded">&#128274;</div>
+                        <div>
+                            <strong class="block text-slate-800">الخصوصية والأمان (HIPAA Compliance):</strong>
+                            <span class="text-slate-600 text-sm">تشفير بيانات المحادثة بالكامل لضمان سرية معلومات المريض وتاريخه المرضي.</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- السكريبت البرمجي لإدارة المحادثة (داخل IIFE لمنع التداخل) -->
+<script>
+    (function() {
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+            const quickBtns = document.querySelectorAll('.quick-reply-btn');
+
+            // دالة لإضافة رسالة للواجهة
+            function appendMessage(text, sender, isEmergency = false) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `flex gap-2 items-end msg-enter ${sender === 'user' ? 'flex-row-reverse' : ''}`;
+                
+                let avatar = '';
+                if (sender === 'bot') {
+                    avatar = `<div class="w-8 h-8 rounded-full bg-teal-100 flex-shrink-0 flex items-center justify-center text-teal-600 text-xs font-bold">AI</div>`;
+                }
+
+                let msgClass = sender === 'user' 
+                    ? 'bg-teal-500 text-white rounded-2xl rounded-bl-none shadow-md' 
+                    : 'bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-br-none shadow-sm';
+                
+                // تنسيق خاص لحالات الطوارئ
+                if (isEmergency && sender === 'bot') {
+                    msgClass = 'bg-red-50 border border-red-200 text-red-700 rounded-2xl rounded-br-none shadow-md font-semibold';
+                }
+
+                msgDiv.innerHTML = `
+                    ${avatar}
+                    <div class="${msgClass} p-3 text-sm max-w-[85%] leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+                
+                chatBox.appendChild(msgDiv);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            // مؤشر الكتابة
+            let typingIndicator = null;
+            function showTyping() {
+                typingIndicator = document.createElement('div');
+                typingIndicator.className = 'flex gap-2 items-end msg-enter';
+                typingIndicator.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-teal-100 flex-shrink-0 flex items-center justify-center text-teal-600 text-xs font-bold">AI</div>
+                    <div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-br-none flex gap-1 h-10 items-center justify-center w-16">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+                chatBox.appendChild(typingIndicator);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            function removeTyping() {
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                    typingIndicator = null;
+                }
+            }
+
+            // معالجة الردود (محاكاة ذكاء البوت)
+            function processBotResponse(userInput) {
+                showTyping();
+                
+                setTimeout(() => {
+                    removeTyping();
+                    let responseText = "يرجى توضيح الأعراض بشكل أدق. متى بدأت هذه الأعراض وهل تزداد سوءاً؟";
+                    let isEmergency = false;
+
+                    const inputLower = userInput.toLowerCase();
+
+                    // اكتشاف الحالات الطارئة (القلب/التنفس)
+                    if (inputLower.includes("صدر") || inputLower.includes("تنفس") || inputLower.includes("اختناق") || inputLower.includes("اغماء")) {
+                        responseText = "🚨 **تنبيه طارئ:** هذه الأعراض (ألم الصدر/صعوبة التنفس) قد تشير إلى حالة طبية حرجة مثل النوبة القلبية. يرجى التوجه لأقرب قسم طوارئ فوراً أو الاتصال بالإسعاف على الرقم 997. لا تقد سيارتك بنفسك.";
+                        isEmergency = true;
+                    } 
+                    // الصداع
+                    else if (inputLower.includes("صداع") || inputLower.includes("رأسي")) {
+                        responseText = "هل يصاحب هذا الصداع غثيان، أو حساسية للضوء، أو زغللة في الرؤية؟ بشكل مبدئي، حاول أخذ قسط من الراحة في غرفة مظلمة وشرب كمية كافية من الماء. إذا كان الصداع مفاجئاً وأسوأ صداع في حياتك، توجه للطوارئ.";
+                    }
+                    // الحرارة
+                    else if (inputLower.includes("حرار") || inputLower.includes("حمى") || inputLower.includes("سخونة")) {
+                        responseText = "كم تبلغ درجة حرارتك تقريباً؟ ارتفاع الحرارة غالباً يشير لوجود عدوى (فيروسية أو بكتيرية). يُنصح بشرب الكثير من السوائل واستخدام خافضات الحرارة المتاحة بوصفة طبية بسيطة (مثل الباراسيتامول). راجع الطبيب إذا استمرت لأكثر من 3 أيام.";
+                    }
+                    // البطن
+                    else if (inputLower.includes("بطن") || inputLower.includes("مغص") || inputLower.includes("اسهال")) {
+                        responseText = "هل الألم يتركز في منطقة معينة (مثل أسفل اليمين)؟ وهل هناك قيء مستمر؟ حافظ على شرب محاليل الجفاف والابتعاد عن الأطعمة الدسمة. إذا كان الألم شديداً جداً ولا يحتمل، يجب زيارة عيادة الطوارئ.";
+                    }
+
+                    appendMessage(responseText, 'bot', isEmergency);
+                }, 1500); // تأخير 1.5 ثانية لمحاكاة التفكير
+            }
+
+            // إرسال عبر الفورم (النص المكتوب)
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = chatInput.value.trim();
+                if (!text) return;
+                
+                appendMessage(text, 'user');
+                chatInput.value = '';
+                processBotResponse(text);
+            });
+
+            // إرسال عبر الأزرار السريعة
+            quickBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // إزالة علامات الاقتباس من نص الزر
+                    const text = btn.innerText.replace(/"/g, '').trim();
+                    appendMessage(text, 'user');
+                    processBotResponse(text);
+                });
+            });
+
+        });
+    })();
+</script>
